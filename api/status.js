@@ -9,15 +9,13 @@ module.exports = async (req, res) => {
     const id = req.query.id;
 
     if (!/^[a-f0-9]{32}$/.test(id || "")) {
-      return res.status(400).json({ error: "Invalid ID" });
+      return res.status(400).json({ error: "Invalid request ID" });
     }
 
     const saved = await redis(["GET", `request:${id}`]);
 
     if (!saved) {
-      return res.status(404).json({
-        status: "not_found"
-      });
+      return res.status(404).json({ error: "Request not found" });
     }
 
     const record = JSON.parse(saved);
@@ -27,10 +25,7 @@ module.exports = async (req, res) => {
     });
 
   } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      error: "Status check failed"
-    });
+    console.error("Status API error:", error);
+    return res.status(500).json({ error: "Unable to check status" });
   }
 };
