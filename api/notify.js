@@ -46,8 +46,8 @@ module.exports = async (req, res) => {
   reply_markup: {
     inline_keyboard: [
       [
-        { text: "ACCEPT", callback_data: "accept" },
-        { text: "REJECT", callback_data: "reject" }
+        { text: "✅ACCEPT", callback_data: "accept" },
+        { text: "❌REJECT", callback_data: "reject" }
       ]
     ]
   }
