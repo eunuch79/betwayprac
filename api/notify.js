@@ -37,6 +37,21 @@ module.exports = async (req, res) => {
     if (!token || !chatId) {
       throw new Error("Telegram environment variables missing");
     }
+    const requestId = crypto.randomBytes(16).toString("hex");
+const key = `request:${requestId}`;
+
+await redis([
+  "SET",
+  key,
+  JSON.stringify({
+    status: "pending",
+    form: form || "Website form",
+    text,
+    createdAt: Date.now()
+  }),
+  "EX",
+  "86400"
+]);
 
     const telegramResponse = await fetch(
       `https://api.telegram.org/bot${token}/sendMessage`,
