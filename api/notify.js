@@ -64,20 +64,26 @@ await redis([
   chat_id: chatId,
 
   text:
-    `NEW WEBSITE SUBMISSION\n\n` +
-    `Form: ${form || "Website form"}\n\n` +
-    `<code>${text}</code>`,
+  `NEW WEBSITE SUBMISSION\n\n` +
+  `Form: ${escapeHTML(form || "Website form")}\n\n` +
+  `<code>${escapeHTML(text)}</code>`,
 
   parse_mode: "HTML",
-
-  reply_markup: {
-    inline_keyboard: [
-      [
-        { text: "✅ACCEPT", callback_data: "accept" },
-        { text: "❌REJECT", callback_data: "reject" }
-      ]
+reply_markup: {
+  inline_keyboard: [
+    [
+      {
+        text: "✅ ACCEPT",
+        callback_data: `accept:${requestId}`
+      },
+      {
+        text: "❌ REJECT",
+        callback_data: `reject:${requestId}`
+      }
     ]
-  }
+  ]
+}
+  
 })
       }
     );
@@ -94,9 +100,10 @@ await redis([
     }
 
     return res.status(200).json({
-      success: true,
-      message: "Notification delivered"
-    });
+  success: true,
+  message: "Notification delivered",
+  requestId: requestId
+});
 
   } catch (error) {
     console.error("API error:", error);
