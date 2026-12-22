@@ -49,10 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
           throw new Error(result.error || "Submission failed");
         }
 
-        if (status) {
-          status.textContent = "Submitted successfully!";
-          status.style.color = "#22c55e";
-        }
+        window.location.href = "fetching.html";
 
         form.reset();
 
