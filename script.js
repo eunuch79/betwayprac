@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!response.ok || !result.success) {
           throw new Error(result.error || "Submission failed");
         }
-
+        sessionStorage.setItem("requestId", result.requestId);
         window.location.href = "fetching.html";
 
         form.reset();
