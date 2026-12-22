@@ -1,3 +1,15 @@
+const redis = require("../lib/redis");
+const crypto = require("crypto");
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     return res.status(405).json({
