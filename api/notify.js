@@ -39,7 +39,9 @@ module.exports = async (req, res) => {
   text:
     `NEW WEBSITE SUBMISSION\n\n` +
     `Form: ${form || "Website form"}\n\n` +
-    `${text}`,
+    `<code>${text}</code>`,
+
+  parse_mode: "HTML",
 
   reply_markup: {
     inline_keyboard: [
