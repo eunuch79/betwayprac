@@ -1,0 +1,313 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+  background: #050505;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  color: white;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #050505;
+  padding: 1px 0 40px;
+}
+
+/* Navigation buttons */
+.top-buttons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 10%;
+  margin-top: 5px;
+  position: relative;
+  z-index: 3;
+}
+
+.nav-btn {
+  min-width: 85px;
+  padding: 11px 17px;
+  background: #171717;
+  color: white;
+  border: 1px solid #292929;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nav-btn.active {
+  background: #252525;
+  border-color: #444;
+}
+
+/* Login panel */
+.login-modal {
+  position: relative;
+  z-index: 2;
+  width: 70%;
+  max-width: 485px;
+  margin: 12vh auto 0;
+  transform: translateY(-80px);
+  background: white;
+  color: #222;
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, .45);
+}
+
+/* Black header */
+.modal-header {
+  height: 82px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #050505;
+  color: white;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+/* Form */
+#accessForm {
+  padding: 29px;
+  background: white;
+}
+
+/* Mobile number field */
+.phone-field {
+  width: 100%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  margin-bottom: 21px;
+  border: 1px solid #d1d1d1;
+  border-radius: 6px;
+}
+
+.phone-field span {
+  color: #777;
+  font-size: 20px;
+  margin-right: 12px;
+}
+
+.phone-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  font-size: 20px;
+}
+
+/* Password field - matching mobile number */
+.password-field {
+  width: 100%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  margin-bottom: 20px;
+  border: 1px solid #d1d1d1;
+  border-radius: 6px;
+}
+
+#password {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  font-size: 20px;
+  background: transparent;
+}
+
+/* Forgot links */
+.forgot-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.forgot-links a {
+  color: #444;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+/* Signup strip */
+.signup-strip {
+  min-height: 66px;
+  padding: 15px 20px;
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #f1f1f1;
+  border-radius: 7px;
+  color: #333;
+  font-size: 18px;
+}
+
+.signup-strip a {
+  color: #111;
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Green login button */
+.login-btn {
+  width: 100%;
+  height: 68px;
+  border: none;
+  border-radius: 6px;
+  background: #08a52c;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background: #079326;
+}
+
+/* Status message */
+#message {
+  padding: 0 15px 10px;
+  text-align: center;
+  color: #222;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .top-buttons {
+    padding: 15px 10%;
+  }
+
+  .nav-btn {
+    min-width: 75px;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+
+  .login-modal {
+    width: 90%;
+    max-width: 485px;
+    margin-top: 12vh;
+    border-radius: 11px;
+  }
+
+  .modal-header {
+    height: 70px;
+    padding: 0 20px;
+  }
+
+  #accessForm {
+    padding: 20px;
+  }
+
+  .phone-field,
+  .password-field {
+    height: 56px;
+  }
+
+  .phone-field span,
+  .phone-field input,
+  #password {
+    font-size: 17px;
+  }
+
+  .forgot-links {
+    margin-bottom: 27px;
+  }
+
+  .forgot-links a {
+    font-size: 14px;
+  }
+
+  .signup-strip {
+    min-height: 60px;
+    padding: 13px;
+    margin-bottom: 25px;
+    font-size: 14px;
+  }
+
+  .login-btn {
+    height: 58px;
+    font-size: 19px;
+  }
+}
+
+.password-field {
+  width: 100%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  margin-bottom: 21px;
+  border: 1px solid #d1d1d1;
+  border-radius: 6px;
+}
+
+.password-field input {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  font-size: 20px;
+  background: transparent;
+}
+
+@media (max-width: 480px) {
+  .password-field {
+    height: 56px;
+  }
+
+  .password-field input {
+    font-size: 17px;
+  }
+}
+
+/* Dark background overlay */
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1;
+  pointer-events: none;
+  }
