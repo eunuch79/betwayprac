@@ -110,7 +110,7 @@ reply_markup: {
 
     return res.status(500).json({
       success: false,
-      error: "Server notification failed"
+      error: error.message||"Server notification failed"
     });
   }
 };
